@@ -1,0 +1,22 @@
+<a routerLink="/list">← Wróć do listy</a>
+
+@let result = details();
+@if (result.person; as person) {
+  <article>
+    <h2>{{ person.firstName }} {{ person.lastName }}</h2>
+    <dl>
+      <dt>Indeks</dt>
+      <dd>{{ personId() }}</dd>
+      <dt>Wiek</dt>
+      <dd>{{ person.age ?? '—' }}</dd>
+      <dt>Miasto</dt>
+      <dd>{{ person.address.city || '—' }}</dd>
+      <dt>Ulica</dt>
+      <dd>{{ person.address.street || '—' }}</dd>
+      <dt>Kod pocztowy</dt>
+      <dd>{{ person.address.postCode || '—' }}</dd>
+    </dl>
+  </article>
+} @else {
+  <p role="status">{{ result.error }}</p>
+}

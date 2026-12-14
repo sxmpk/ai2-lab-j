@@ -1,24 +1,41 @@
-import { Component } from '@angular/core';
-import { FormsModule, NgForm } from '@angular/forms';
+import { Component, inject, OnInit } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Person } from '../person';
+import { PersonLs } from '../person-ls';
 
 @Component({
   selector: 'app-list',
-  imports: [FormsModule],
+  imports: [RouterLink],
   templateUrl: './list.html',
   styleUrl: './list.css',
 })
-export class List {
-  protected readonly elements: string[] = [];
-  protected inputText = '';
+export class List implements OnInit {
+  private readonly personLs = inject(PersonLs);
+  protected people: Person[] = [];
+  protected error = '';
 
-  protected add(form: NgForm): void {
-    if (!this.inputText.trim()) return;
-
-    this.elements.push(this.inputText);
-    form.resetForm({ text: '' });
+  ngOnInit(): void {
+    try {
+      this.people = this.personLs.getAll();
+    } catch {
+      this.error = 'Nie udało się odczytać listy z LocalStorage.';
+    }
   }
 
-  protected remove(index: number): void {
-    this.elements.splice(index, 1);
+  protected delete(index: number): void {
+    try {
+      const current = this.personLs.getAll();
+      if (JSON.stringify(current[index]) !== JSON.stringify(this.people[index])) {
+        this.people = current;
+        this.error = 'Lista zmieniła się od wyświetlenia. Wybierz osobę ponownie.';
+        return;
+      }
+
+      this.personLs.deletePerson(index);
+      this.people = this.personLs.getAll();
+      this.error = '';
+    } catch {
+      this.error = 'Nie udało się usunąć osoby z LocalStorage.';
+    }
   }
 }

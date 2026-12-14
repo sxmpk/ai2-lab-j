@@ -1,0 +1,36 @@
+<a routerLink="/list">← Wróć do listy</a>
+<h2>Dodaj osobę</h2>
+
+<form (ngSubmit)="save()">
+  <label>
+    Imię
+    <input name="firstName" [(ngModel)]="person.firstName" required />
+  </label>
+  <label>
+    Nazwisko
+    <input name="lastName" [(ngModel)]="person.lastName" required />
+  </label>
+  <label>
+    Wiek
+    <input type="number" name="age" [(ngModel)]="person.age" min="0" step="1" />
+  </label>
+  <fieldset>
+    <legend>Adres</legend>
+    <label>
+      Miasto
+      <input name="city" [(ngModel)]="person.address.city" />
+    </label>
+    <label>
+      Ulica
+      <input name="street" [(ngModel)]="person.address.street" />
+    </label>
+    <label>
+      Kod pocztowy
+      <input name="postCode" [(ngModel)]="person.address.postCode" />
+    </label>
+  </fieldset>
+  @if (error) {
+    <p role="alert">{{ error }}</p>
+  }
+  <button type="submit">Zapisz</button>
+</form>
